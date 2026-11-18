@@ -44,7 +44,7 @@ Gatekeeper 最初只为一台机器写成，有些路径和节点名是写死的
 | Edge 路径 | `src/lines.rs` 的 `edge_exe` | 默认查 `Program Files (x86)` 和 `Program Files` 两处，一般不用改 |
 | 美国出口、美国住宅 ASN、GeoId 244 | `engine/claude-switch.ps1` 的环境检查 | Claude 环境检查按美国住宅 IP 设计。在别的地区用，需要改这些检查或接受警告 |
 
-改了 `engine\` 里的脚本，要用 `tools\install.ps1 -Engine` 装进去，再重启保镖（保镖只在启动时载入脚本一次）：
+改了 `engine\` 里的脚本，要用 `tools\install.ps1 -Engine` 装进去，再重启保镖（保镖只在启动时载入脚本一次）。仓库里的 `proxy-runtime.ps1` 不带旧分流方式的节点指纹：v2rayN 还在用旧方式（机场节点直接放在 v2rayN 里）时，先给保镖设好环境变量 `GK_AUTHORIZED_NODE_SHA256`，或者先写入新路由并重启 v2rayN 服务，否则保镖重新载入脚本后会关掉 Claude。
 
 ```powershell
 schtasks /End /TN ClaudeBodyguard
@@ -92,7 +92,7 @@ v2rayN 里交给 AI 线路的域名在两处定义，必须逐项一致：
 - `src/v2patch.rs` 的 `DOMAINS`
 - `engine/proxy-runtime.ps1` 的 `Get-GatekeeperAiDomains`
 
-`cargo test` 会读取已安装的 `proxy-runtime.ps1` 并比对。改完：
+`cargo test` 会比对仓库里的 `engine/proxy-runtime.ps1`，装过的话也比对已安装的那份。改完：
 
 1. `tools\install.ps1 -Engine`；
 2. 线路页点“写回旧路由”，再点“写入新路由”，让 v2rayN 数据库里的规则用上新列表；

@@ -298,12 +298,16 @@ mod tests {
         assert_eq!(mode_of(&json!({})), Mode::Unknown);
     }
     #[test] fn domains_match_bodyguard_audit() {
-        // The installed audit script must list exactly the same domains in the same order.
-        let f = paths::home().join(r".gatekeeper\proxy-runtime.ps1");
-        let Some(text) = paths::read_text(&f) else { return };
-        let line = text.lines().skip_while(|l| !l.contains("function Get-GatekeeperAiDomains")).nth(1).unwrap_or("");
-        let listed: Vec<&str> = line.split('\'').filter(|x| x.starts_with("domain:")).collect();
-        assert_eq!(listed, DOMAINS.to_vec());
+        // The repository engine copy, and the installed one when present, must list exactly the same
+        // domains in the same order.
+        let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(r"engine\proxy-runtime.ps1");
+        let installed = paths::home().join(r".gatekeeper\proxy-runtime.ps1");
+        let repo_text = paths::read_text(&repo).expect("engine/proxy-runtime.ps1 missing");
+        for text in std::iter::once(repo_text).chain(paths::read_text(&installed)) {
+            let line = text.lines().skip_while(|l| !l.contains("function Get-GatekeeperAiDomains")).nth(1).unwrap_or("");
+            let listed: Vec<&str> = line.split('\'').filter(|x| x.starts_with("domain:")).collect();
+            assert_eq!(listed, DOMAINS.to_vec());
+        }
     }
     #[test] fn domains_cover_google_signin_and_captcha() {
         for d in ["domain:google.com", "domain:gstatic.com", "domain:recaptcha.net", "domain:gemini.google.com"] { assert!(DOMAINS.contains(&d)); }

@@ -64,6 +64,6 @@ Gatekeeper.exe --v2rayn-write
 - 新方式：存在 `*-proxy-Gatekeeper-AI` 出站时，要求它是指向 `127.0.0.1:18390` 的纯 SOCKS 跳转，两条规则紧跟在 Claude 进程规则之后，进程列表和域名列表与 `Get-GatekeeperAiDomains` 完全一致。
 - 旧方式：三条规则指向固定的 Shadowsocks 节点，外加 7891 入口。
 
-两边任何一处不一致都判为核验失败。Rust 里的域名列表 `src/v2patch.rs` 的 `DOMAINS` 必须和脚本里的列表逐项相同，`cargo test` 会比对已安装的脚本。改域名时两处一起改。
+两边任何一处不一致都判为核验失败。Rust 里的域名列表 `src/v2patch.rs` 的 `DOMAINS` 必须和脚本里的列表逐项相同，`cargo test` 会比对仓库里和已安装的两份脚本。改域名时两处一起改。
 
 保镖进程只在启动时载入一次 `proxy-runtime.ps1`。脚本更新后，Gatekeeper 会在 Claude 未运行、或新规则对当前内核核验通过时自动重启保镖。

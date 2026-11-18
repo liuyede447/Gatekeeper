@@ -6,7 +6,7 @@ Gatekeeper 是一个 Windows 桌面工具，管理一台机器上几条互不干
 - **Gemini 和 Antigravity**：走机场的 AI 线路，所有浏览器都能用，登录和聊天在同一个出口。
 - **下载**：一个单独的 Edge 走机场的下载线路，不占 VPS 流量。
 
-界面用 Rust 和 egui 编写，单个 exe 约 6 MB，启动时读取系统的微软雅黑，不嵌入字体，也不创建 WebView 缓存。Claude 相关的检查和保护仍由 `engine\` 里的 PowerShell 引擎完成。
+界面用 Rust 和 egui 编写，单个 exe 约 8 MB，启动时读取系统的微软雅黑，不嵌入字体，也不创建 WebView 缓存。Claude 相关的检查和保护仍由 `engine\` 里的 PowerShell 引擎完成。
 
 ![检查员小人](assets/mascot/idle.png)
 
