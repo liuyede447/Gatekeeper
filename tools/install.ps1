@@ -10,6 +10,8 @@ $src = Split-Path $PSScriptRoot -Parent
 $dest = Join-Path $env:USERPROFILE '.gatekeeper'
 $env:CARGO_TARGET_DIR = Join-Path $src 'target'
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+# Keep the user's home folder (and so the account name) out of panic paths baked into the exe.
+$env:RUSTFLAGS = "--remap-path-prefix=$env:USERPROFILE=~"
 Push-Location $src
 try {
     cargo test --release
