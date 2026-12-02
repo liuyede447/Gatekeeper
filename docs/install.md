@@ -20,7 +20,7 @@
 - **自己编译**：
 
   ```powershell
-  git clone https://github.com/<你的账号>/Gatekeeper.git D:\Gatekeeper
+  git clone https://github.com/liuyede447/Gatekeeper.git D:\Gatekeeper
   cd D:\Gatekeeper
   powershell -ExecutionPolicy Bypass -File tools\install.ps1
   ```
